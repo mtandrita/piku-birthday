@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Piku!!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .page {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .hidden {
+      display: none;
+    }
+
+    /* First Page */
+    /* Add this to your <style> */
+#startBtn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: #B8860B;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 12px;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+
+    /* Second Page */
+    #cakePage {
+      background-color: #F28C8C;
+      position: relative;
+    }
+    .cake {
+      width: 200px;
+      height: 150px;
+      background-color: #8B4513;
+      border-radius: 0 0 20px 20px;
+      position: relative;
+      box-shadow: inset 0 -10px 0 #FFD700;
+    }
+    .candle {
+      width: 10px;
+      height: 30px;
+      background: white;
+      position: absolute;
+      top: -30px;
+      border-radius: 2px;
+    }
+    .flame {
+      width: 10px;
+      height: 10px;
+      background: yellow;
+      border-radius: 50%;
+      position: absolute;
+      top: -10px;
+      left: 0;
+      animation: flicker 0.2s infinite;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    #cakeText {
+      color: white;
+      font-size: 24px;
+      animation: bounce 1s infinite;
+      margin-top: 20px;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Third Page */
+    #letterPage {
+      background-color: #FFC0CB;
+      color: red;
+      padding: 40px;
+      text-align: center;
+      font-size: 20px;
+    }
+    .popup {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Inside <body> -->
+<div id="welcomePage" class="page">
+  <h1 style="font-size: 48px;">🎉 Happy Birthday Piku!! 🎉</h1>
+  <p style="font-size: 20px; margin: 10px 0; color: #6d4c41;">
+    Wishing you a day filled with love, laughter, and cake!
+  </p>
+
+  <button id="startBtn">🎂 Ready to cut your cake? 🎂</button>
+</div>
+
+
+  <div id="cakePage" class="page hidden">
+    <div class="cake">
+      <div class="candle" style="left: 40px">
+        <div class="flame"></div>
+      </div>
+      <div class="candle" style="left: 90px">
+        <div class="flame"></div>
+      </div>
+      <div class="candle" style="left: 140px">
+        <div class="flame"></div>
+      </div>
+    </div>
+    <div id="cakeText">Blow out the candles</div>
+  </div>
+
+  <div id="letterPage" class="page hidden">
+    <div class="popup">
+      <h2>Happy Birthday Pikachu!🎂🎉</h2>
+      <p>Many many happy returns of the day!! May all the good things come to your way. Always be the incredible and amazing person you are. I love you soo much. I hope this website made you happy!! Your gift awaits with me.<br><br>
+      Yours,<br>
+      Megha.</p>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const welcomePage = document.getElementById('welcomePage');
+    const cakePage = document.getElementById('cakePage');
+    const cakeText = document.getElementById('cakeText');
+    const flames = document.querySelectorAll('.flame');
+    const letterPage = document.getElementById('letterPage');
+
+    startBtn.addEventListener('click', () => {
+      welcomePage.classList.add('hidden');
+      cakePage.classList.remove('hidden');
+      setTimeout(() => {
+        flames.forEach(f => f.style.display = 'none');
+        cakeText.textContent = 'Cutting the cake...';
+        setTimeout(() => {
+          cakePage.classList.add('hidden');
+          letterPage.classList.remove('hidden');
+        }, 3000);
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
